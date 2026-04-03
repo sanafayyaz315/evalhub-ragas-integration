@@ -68,9 +68,6 @@ func (h *Handlers) HandleOpenAPI(ctx *executioncontext.ExecutionContext, r http_
 
 func (h *Handlers) HandleDocs(ctx *executioncontext.ExecutionContext, r http_wrappers.RequestWrapper, w http_wrappers.ResponseWrapper) {
 
-	// Get the base URL for the OpenAPI spec
-	baseURL := r.URI()
-
 	html := `<!DOCTYPE html>
 <html>
 <head>
@@ -98,7 +95,7 @@ func (h *Handlers) HandleDocs(ctx *executioncontext.ExecutionContext, r http_wra
   <script>
     window.onload = function() {
       const ui = SwaggerUIBundle({
-        url: "` + baseURL + `/openapi.yaml",
+        url: "/openapi.yaml",
         dom_id: '#swagger-ui',
         deepLinking: true,
         presets: [

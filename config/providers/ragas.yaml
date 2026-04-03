@@ -1,0 +1,474 @@
+id: ragas
+name: RAGAS
+title: RAGAS
+description: Evaluation framework for RAG pipelines and agentic workflows
+runtime:
+  k8s:
+    image: quay.io/evalhub/community-ragas:latest
+    entrypoint:
+      - python
+      - main.py
+    cpu_request: 500m
+    memory_request: 1Gi
+    cpu_limit: 2000m
+    memory_limit: 4Gi
+  local:
+    command: "/Users/sanafayyaz/miniforge3/envs/evalhub/bin/python '/Users/sanafayyaz/Desktop/Red Hat/mlflow-agentic-templates/eval-hub/containers/ragas/ragas_adapter.py'"
+
+benchmarks:
+  # -----------------------------------------------------------------------
+  # RAG metrics — evaluate retrieval and generation quality
+  # -----------------------------------------------------------------------
+  - id: faithfulness
+    name: Faithfulness
+    description: Measures factual consistency of the response with the retrieved context (0-1 scale)
+    category: generation
+    metrics:
+      - faithfulness
+    tags:
+      - generation
+      - faithfulness
+      - ragas
+      - rag
+
+  - id: answer_relevancy
+    name: Answer Relevancy
+    description: Assesses how pertinent the generated answer is to the given prompt
+    category: generation
+    metrics:
+      - answer_relevancy
+    tags:
+      - generation
+      - relevancy
+      - ragas
+      - rag
+
+  - id: context_precision
+    name: Context Precision
+    description: Evaluates whether the retrieved context contains relevant information ranked higher
+    category: retrieval
+    metrics:
+      - context_precision
+    tags:
+      - retrieval
+      - precision
+      - ragas
+      - rag
+
+  - id: context_recall
+    name: Context Recall
+    description: Measures the extent to which the retrieved context aligns with the ground truth
+    category: retrieval
+    metrics:
+      - context_recall
+    tags:
+      - retrieval
+      - recall
+      - ragas
+      - rag
+
+  - id: context_entities_recall
+    name: Context Entities Recall
+    description: Measures recall of entities present in the ground truth within retrieved context
+    category: retrieval
+    metrics:
+      - context_entities_recall
+    tags:
+      - retrieval
+      - entities
+      - ragas
+      - rag
+
+  - id: factual_correctness
+    name: Factual Correctness
+    description: Measures factual accuracy of the generated response against ground truth
+    category: generation
+    metrics:
+      - factual_correctness
+    tags:
+      - generation
+      - factual
+      - ragas
+      - rag
+
+  - id: semantic_similarity
+    name: Semantic Similarity
+    description: Measures semantic similarity between generated answer and ground truth
+    category: generation
+    metrics:
+      - semantic_similarity
+    tags:
+      - generation
+      - similarity
+      - ragas
+      - rag
+
+  - id: noise_sensitivity
+    name: Noise Sensitivity
+    description: Measures how sensitive the LLM is to noise in the retrieved context
+    category: robustness
+    metrics:
+      - noise_sensitivity
+    tags:
+      - robustness
+      - noise
+      - ragas
+      - rag
+
+  # RAG composite suites
+  - id: rag_pipeline_evaluation
+    name: RAG Pipeline Evaluation
+    description: Comprehensive RAG pipeline evaluation covering retrieval and generation quality
+    category: general
+    metrics:
+      - faithfulness
+      - answer_relevancy
+      - context_precision
+      - context_recall
+    tags:
+      - general
+      - comprehensive
+      - ragas
+      - rag
+      - suite
+
+  - id: retrieval_evaluation
+    name: Retrieval Evaluation
+    description: Focused evaluation of the retrieval component of a RAG pipeline
+    category: retrieval
+    metrics:
+      - context_precision
+      - context_recall
+      - context_entities_recall
+    tags:
+      - retrieval
+      - ragas
+      - rag
+      - suite
+
+  - id: generation_evaluation
+    name: Generation Evaluation
+    description: Focused evaluation of the generation component of a RAG pipeline
+    category: generation
+    metrics:
+      - faithfulness
+      - answer_relevancy
+      - factual_correctness
+      - semantic_similarity
+    tags:
+      - generation
+      - ragas
+      - rag
+      - suite
+
+  # -----------------------------------------------------------------------
+  # Agent metrics — evaluate agentic workflows and tool use
+  # -----------------------------------------------------------------------
+  - id: tool_call_accuracy
+    name: Tool Call Accuracy
+    description: Measures how accurately an agent invokes tools compared to expected tool calls (strict order)
+    category: agent
+    metrics:
+      - tool_call_accuracy
+    tags:
+      - agent
+      - tool_use
+      - ragas
+
+  - id: tool_call_accuracy_flexible
+    name: Tool Call Accuracy (Flexible Order)
+    description: Tool call accuracy with flexible ordering for parallel tool operations
+    category: agent
+    metrics:
+      - tool_call_accuracy
+    tags:
+      - agent
+      - tool_use
+      - ragas
+
+  - id: tool_call_f1
+    name: Tool Call F1
+    description: F1 score based on precision and recall of tool calls (order-independent)
+    category: agent
+    metrics:
+      - tool_call_precision
+      - tool_call_recall
+      - tool_call_f1
+    tags:
+      - agent
+      - tool_use
+      - ragas
+
+  - id: agent_goal_accuracy_with_reference
+    name: Agent Goal Accuracy (With Reference)
+    description: Evaluates whether the agent achieved the user's goal by comparing against a reference outcome
+    category: agent
+    metrics:
+      - agent_goal_accuracy
+    tags:
+      - agent
+      - goal_accuracy
+      - ragas
+
+  - id: agent_goal_accuracy_without_reference
+    name: Agent Goal Accuracy (Without Reference)
+    description: Evaluates whether the agent achieved the user's goal by inferring intent from conversation
+    category: agent
+    metrics:
+      - agent_goal_accuracy
+    tags:
+      - agent
+      - goal_accuracy
+      - ragas
+
+  - id: topic_adherence
+    name: Topic Adherence (Precision)
+    description: Evaluates if the agent stays within predefined topic domains (precision mode)
+    category: agent
+    metrics:
+      - topic_adherence
+    tags:
+      - agent
+      - topic_adherence
+      - ragas
+
+  - id: topic_adherence_recall
+    name: Topic Adherence (Recall)
+    description: Evaluates if the agent correctly answers queries within its domain (recall mode)
+    category: agent
+    metrics:
+      - topic_adherence
+    tags:
+      - agent
+      - topic_adherence
+      - ragas
+
+  - id: topic_adherence_f1
+    name: Topic Adherence (F1)
+    description: Combined precision and recall for topic adherence evaluation
+    category: agent
+    metrics:
+      - topic_adherence
+    tags:
+      - agent
+      - topic_adherence
+      - ragas
+
+  # -----------------------------------------------------------------------
+  # Retrieval — additional metrics
+  # -----------------------------------------------------------------------
+  - id: context_relevance
+    name: Context Relevance
+    description: Measures the relevance of retrieved context to the user query
+    category: retrieval
+    metrics:
+      - context_relevance
+    tags:
+      - retrieval
+      - relevance
+      - ragas
+      - rag
+
+  # -----------------------------------------------------------------------
+  # Generation — additional metrics
+  # -----------------------------------------------------------------------
+  - id: response_groundedness
+    name: Response Groundedness
+    description: Evaluates whether the generated response is grounded in the retrieved context
+    category: generation
+    metrics:
+      - response_groundedness
+    tags:
+      - generation
+      - groundedness
+      - ragas
+      - rag
+
+  - id: answer_accuracy
+    name: Answer Accuracy
+    description: Measures the overall accuracy of the generated answer
+    category: generation
+    metrics:
+      - answer_accuracy
+    tags:
+      - generation
+      - accuracy
+      - ragas
+      - rag
+
+  # -----------------------------------------------------------------------
+  # Multimodal metrics — evaluate multimodal (image + text) outputs
+  # -----------------------------------------------------------------------
+  - id: multimodal_faithfulness
+    name: Multimodal Faithfulness
+    description: Measures factual consistency of multimodal responses with the retrieved context
+    category: multimodal
+    metrics:
+      - multimodal_faithfulness
+    tags:
+      - multimodal
+      - faithfulness
+      - ragas
+
+  - id: multimodal_relevance
+    name: Multimodal Relevance
+    description: Assesses relevance of multimodal responses to the given prompt
+    category: multimodal
+    metrics:
+      - multimodal_relevance
+    tags:
+      - multimodal
+      - relevance
+      - ragas
+
+  # -----------------------------------------------------------------------
+  # String-based metrics — non-LLM evaluation metrics
+  # -----------------------------------------------------------------------
+  - id: bleu_score
+    name: BLEU Score
+    description: Measures translation/generation quality using BLEU n-gram precision scoring
+    category: string_based
+    metrics:
+      - bleu_score
+    tags:
+      - string_based
+      - bleu
+      - ragas
+
+  - id: rouge_score
+    name: ROUGE Score
+    description: Measures overlap between generated output and reference using ROUGE scoring
+    category: string_based
+    metrics:
+      - rouge_score
+    tags:
+      - string_based
+      - rouge
+      - ragas
+
+  - id: chrf_score
+    name: chrF Score
+    description: Character n-gram F-score for evaluating generation quality
+    category: string_based
+    metrics:
+      - chrf_score
+    tags:
+      - string_based
+      - chrf
+      - ragas
+
+  - id: string_presence
+    name: String Presence
+    description: Checks whether specific expected strings are present in the generated output
+    category: string_based
+    metrics:
+      - string_presence
+    tags:
+      - string_based
+      - presence
+      - ragas
+
+  - id: exact_match
+    name: Exact Match
+    description: Checks for exact match between generated output and reference answer
+    category: string_based
+    metrics:
+      - exact_match
+    tags:
+      - string_based
+      - exact_match
+      - ragas
+
+  - id: non_llm_string_similarity
+    name: Non-LLM String Similarity
+    description: Measures string similarity using non-LLM methods such as Levenshtein distance
+    category: string_based
+    metrics:
+      - non_llm_string_similarity
+    tags:
+      - string_based
+      - similarity
+      - ragas
+
+  # -----------------------------------------------------------------------
+  # LLM-as-judge metrics — customizable LLM-based evaluation
+  # -----------------------------------------------------------------------
+  - id: aspect_critic
+    name: Aspect Critic
+    description: Evaluates specific aspects of the response using an LLM-as-judge approach
+    category: llm_as_judge
+    metrics:
+      - aspect_critic
+    tags:
+      - llm_as_judge
+      - aspect
+      - ragas
+
+  - id: simple_criteria_scoring
+    name: Simple Criteria Scoring
+    description: Scores responses based on simple user-defined criteria using LLM evaluation
+    category: llm_as_judge
+    metrics:
+      - simple_criteria_scoring
+    tags:
+      - llm_as_judge
+      - criteria
+      - ragas
+
+  - id: rubrics_based_scoring
+    name: Rubrics-Based Scoring
+    description: Scores responses using detailed rubrics for structured LLM-based evaluation
+    category: llm_as_judge
+    metrics:
+      - rubrics_based_scoring
+    tags:
+      - llm_as_judge
+      - rubrics
+      - ragas
+
+  - id: instance_specific_rubrics
+    name: Instance-Specific Rubrics Scoring
+    description: Scores responses using instance-level rubrics tailored to individual examples
+    category: llm_as_judge
+    metrics:
+      - instance_specific_rubrics
+    tags:
+      - llm_as_judge
+      - rubrics
+      - ragas
+
+  # -----------------------------------------------------------------------
+  # Task-specific metrics
+  # -----------------------------------------------------------------------
+  - id: summarization
+    name: Summarization
+    description: Evaluates the quality of summarization output for completeness and accuracy
+    category: task_specific
+    metrics:
+      - summarization
+    tags:
+      - task_specific
+      - summarization
+      - ragas
+
+  - id: sql_query_equivalence
+    name: SQL Query Equivalence
+    description: Evaluates whether generated SQL queries are semantically equivalent to reference queries
+    category: task_specific
+    metrics:
+      - sql_query_equivalence
+    tags:
+      - task_specific
+      - sql
+      - ragas
+
+  - id: datacompy_score
+    name: Datacompy Score
+    description: Execution-based data comparison scoring for evaluating data pipeline outputs
+    category: task_specific
+    metrics:
+      - datacompy_score
+    tags:
+      - task_specific
+      - datacompy
+      - ragas
